@@ -108,7 +108,7 @@ export const TEMA_CONFIGS: Record<TemaId, TemaConfig> = {
       {
         heading: 'Støtte og tilskudd til solceller',
         paragraphs: [
-          'Eier du enebolig, tomannsbolig eller rekkehus, kan du søke Enova om støtte til solcelleanlegg etter at anlegget er satt i drift. Borettslag og sameier i Oslo kan søke kommunens solenergitilskudd. Etter adresseoppslaget viser Energinøkkelen hvilke ordninger som er aktuelle for din boligtype.',
+          'Eier du enebolig, tomannsbolig eller rekkehus? Søk Enova om støtte til solcelleanlegg, og vent til du har fått tilsagn før du starter arbeidet. Borettslag og sameier i Oslo kan søke kommunens solenergitilskudd. Etter adresseoppslaget viser Energinøkkelen hvilke ordninger som er aktuelle for din boligtype.',
         ],
         links: [
           { label: 'Enova: støtte til solcelleanlegg', href: 'https://enova.no/nb/privat/bolig/stotte/solcelleanlegg' },
