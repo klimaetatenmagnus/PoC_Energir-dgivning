@@ -1443,7 +1443,7 @@ buildingTypeCategory={buildingCategory}
 
             {/* Ekstern lenke */}
             <a
-              href="https://www.oslo.kommune.no/plan-bygg-og-eiendom/kulturminner-og-bevaring/"
+              href="https://www.oslo.kommune.no/plan-bygg-og-eiendom/gul-liste-kulturminner-og-kulturmiljo/"
               target="_blank"
               rel="noopener noreferrer"
               style={{
