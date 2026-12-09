@@ -5,6 +5,10 @@ import { resolveTiltakBenefits } from '../../utils/benefitUtils';
 import type { ContentAudience } from '../../../content/schema-helpers';
 import { useGrantAwareStotteordninger } from '../FigmaBlokk/components/Tiltak/useGrantAwareStotteordninger';
 import { useProviderColors, getOverskriftLabel } from '../FigmaBlokk/components/Tiltak/shared';
+import {
+  GRANT_COMBINATION_NOTE,
+  showsEnovaWithOtherPublicGrant
+} from '../FigmaBlokk/components/Tiltak/grantCombination';
 import { trackExternalLinkClick } from '../../analytics';
 import { BenefitChipList } from '../common/BenefitChip';
 import { MobileSheet, MobileSheetCloseButton } from './MobileSheet';
@@ -226,6 +230,11 @@ export const MobileTiltakInfoSheet: React.FC<MobileTiltakInfoSheetProps> = ({
               {buildingTypeLabel ? `Viser ordninger som gjelder ${buildingTypeLabel}. ` : ''}
               Trykk på en ordning for å gå til søknaden.
             </p>
+            {showsEnovaWithOtherPublicGrant(stotteordninger) && (
+              <p className="mobile-info-sheet__muted mobile-info-sheet__grants-note">
+                {GRANT_COMBINATION_NOTE}
+              </p>
+            )}
           </>
         ) : (
           <p className="mobile-info-sheet__muted">

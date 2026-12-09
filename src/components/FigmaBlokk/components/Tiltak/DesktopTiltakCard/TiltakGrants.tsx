@@ -1,6 +1,7 @@
 import React from 'react';
 import { useProviderColors, getOverskriftLabel, openExternalLink } from '../shared';
 import type { TiltakGrantsProps } from './types';
+import { GRANT_COMBINATION_NOTE, showsEnovaWithOtherPublicGrant } from '../grantCombination';
 
 export const TiltakGrants: React.FC<TiltakGrantsProps> = ({
   stotteordninger,
@@ -56,6 +57,9 @@ export const TiltakGrants: React.FC<TiltakGrantsProps> = ({
           </div>
         ))}
       </div>
+      {showsEnovaWithOtherPublicGrant(stotteordninger) && (
+        <p className="desktop-tiltak-card__grants-note">{GRANT_COMBINATION_NOTE}</p>
+      )}
     </section>
   );
 };

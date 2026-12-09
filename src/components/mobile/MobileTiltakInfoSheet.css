@@ -130,6 +130,10 @@
   line-height: 1.25;
 }
 
+.mobile-info-sheet__grants-note {
+  margin-top: 0.5rem;
+}
+
 .mobile-info-sheet__grant-amount {
   font-size: 1.125rem;
   font-weight: 700;

@@ -347,6 +347,13 @@
   text-decoration: none;
 }
 
+.desktop-tiltak-card__grants-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--pkt-color-grays-gray-600, #666666);
+}
+
 .desktop-tiltak-card__grants-empty {
   font-size: 14px;
   color: var(--pkt-color-grays-gray-600, #666666);
