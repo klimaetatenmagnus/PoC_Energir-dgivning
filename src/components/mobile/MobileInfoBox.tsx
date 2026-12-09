@@ -667,7 +667,7 @@ export const MobileInfoBox: React.FC<MobileInfoBoxProps> = ({
               </ul>
 
               <a
-                href="https://www.oslo.kommune.no/plan-bygg-og-eiendom/kulturminner-og-vern/gul-liste/"
+                href="https://www.oslo.kommune.no/plan-bygg-og-eiendom/kulturminner-og-bevaring/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mobile-info-box__external-link"
