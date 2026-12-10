@@ -20,6 +20,7 @@ import { computeBygningSavings } from '../../../utils/bygningSavings';
 import { computeEiendomsgruppeSavings } from '../../../utils/eiendomsgruppeSavings';
 import { getCanonicalKey, type TiltakCanonicalKey } from '../utils/tiltakCanonicalKeys';
 import type { ContentAudience } from '../../../../content/schema-helpers';
+import { SOLAR_METHOD_TEXT } from '../../../utils/solarMethodText';
 import './EnergySolutionButtons.css';
 
 const ENERGY_RATING_ORDER = ['A', 'B', 'C', 'D', 'E', 'F', 'G'] as const;
@@ -1317,7 +1318,7 @@ export const EnergySolutionButtons: React.FC<EnergySolutionButtonsProps> = ({ sh
                 >
                   Solkart
                 </a>
-                . Alle takflater med solpotensial over 800 kWh/m² summeres og multipliseres. Deretter antas det at 85% av takarealet kan utnyttes til solceller, og at solcellene har en virkningsgrad på 20%.
+                . {SOLAR_METHOD_TEXT}
               </p>
 
               <p className="energy-solution-buttons__modal-note">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { MobileSheet, MobileSheetCloseButton } from './MobileSheet';
+import { SOLAR_METHOD_TEXT } from '../../utils/solarMethodText';
 import './MobileHowItWorksSheet.css';
 
 interface MobileHowItWorksSheetProps {
@@ -75,7 +76,7 @@ export const MobileHowItWorksSheet: React.FC<MobileHowItWorksSheetProps> = ({ on
         >
           Solkart
         </a>
-        . Alle takflater med solpotensial over 800 kWh/m² summeres og multipliseres. Deretter antas det at 85% av takarealet kan utnyttes til solceller, og at solcellene har en virkningsgrad på 20%.
+        . {SOLAR_METHOD_TEXT}
       </p>
 
       <p className="mobile-how-it-works__note">

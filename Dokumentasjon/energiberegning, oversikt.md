@@ -128,7 +128,7 @@ Inneholder **ENERGY_SAVINGS_DATA** - en matrise med besparelsesprosenter per til
 **typescript**
 
 ```typescript
-// 1. Hent takflater fra Solar APIconsttakflater= solarData.takflater// 2. Filtrer takflater med god solinnstråling (>800 kWh/m²)constfilteredTakflater= takflater.filter(tak=> tak.irr_kwh_m2_yr >800)// 3. Beregn produksjon med effektivitetsfaktorerconstsolarPanelEfficiency=0.2// 20% virkningsgradconsttakUtnyttelsesgrad=0.85// 85% av taket kan brukesfilteredSolarEnergy = filteredTakflater.reduce((sum, tak) =>  sum + tak.irr_kwh_m2_yr * tak.area_m2 * takUtnyttelsesgrad * solarPanelEfficiency,0)
+// 1. Hent takflater fra Solar APIconsttakflater= solarData.takflater// 2. Filtrer takflater med god solinnstråling (>800 kWh/m²)constfilteredTakflater= takflater.filter(tak=> tak.irr_kwh_m2_yr >800)// 3. Beregn produksjon med effektivitetsfaktorerconstsolarPanelEfficiency=0.2// 20% virkningsgradconsttakUtnyttelsesgrad=0.8// 80% av taket kan brukesfilteredSolarEnergy = filteredTakflater.reduce((sum, tak) =>  sum + tak.irr_kwh_m2_yr * tak.area_m2 * takUtnyttelsesgrad * solarPanelEfficiency,0)
 ```
 
 **Formel**: `Produksjon = Innstråling × Takareal × Utnyttelsesgrad × Paneleffektivitet`
@@ -171,10 +171,10 @@ Besparelse (kWh/år) = besparelse_per_m² × bruksarealBesparelse (kr/år) = bes
 ### Solenergi
 
 ```
-Produksjon (kWh/år) = Σ(innstråling × takareal × 0.85 × 0.20)
+Produksjon (kWh/år) = Σ(innstråling × takareal × 0.80 × 0.20)
 ```
 
-Kun for takflater med innstråling > 800 kWh/m²/år.
+Kun for takflater med innstråling > 800 kWh/m²/år og areal ≥ 20 m² (se `SOLAR_FILTER_DEFAULTS` i `src/utils/solarFilter.ts`).
 
 ### Varmepumpe
 
