@@ -61,6 +61,12 @@ export const MobileHowItWorksSheet: React.FC<MobileHowItWorksSheetProps> = ({ on
         teknisk forskrift (TEK). Disse variablene hentes automatisk fra Matrikkelen, utenom TEK som estimeres ut fra byggeår. Dette er en forenkling som gjør at det ikke blir tatt hensyn til om bygget har tidligere blitt oppgradert.
       </p>
       <p>
+        Spart energi gjøres om til kroner med en fast strømpris på 1,10 kr/kWh. Vi har lagt
+        Norgespris til grunn (0,50 kr/kWh), pluss nettleie og avgifter for en gjennomsnittsbolig hos
+        Elvia (ca. 0,60 kr/kWh). For solceller på småhus regnes solstrømmen til 65 % av strømprisen, fordi rundt
+        70 % av strømmen selges til nettet til omtrent halv pris.
+      </p>
+      <p>
         For solenergi hentes data fra Oslo kommunes{' '}
         <a
           href="https://od2.pbe.oslo.kommune.no/solkart/"

@@ -27,6 +27,7 @@ import { MobileBottomBar } from './MobileBottomBar';
 import { MobileTypePickerSheet, type TypePickerOption } from './MobileTypePickerSheet';
 import { MobileTiltakInfoSheet } from './MobileTiltakInfoSheet';
 import { MobileHowItWorksSheet } from './MobileHowItWorksSheet';
+import { MobileSavingsInfoSheet } from './MobileSavingsInfoSheet';
 import { formatSavingsNok } from './mobileFormat';
 import {
   VARMEPUMPE_TYPES,
@@ -46,7 +47,7 @@ import {
 import { calculateAnnualEnergyConsumption, determineBuildingType, calculateEnergyRating, calculateEnergyRatingWithFjernvarme } from '../../utils/tekEnergyCalculations';
 import { BLOCK_CODE_GROUPS, resolveBuildingTypeCodeString } from '../../utils/buildingTypeCode';
 import { calculateTekPeriod, parseNumericValue } from '../FigmaBlokk/components/Tiltak/shared';
-import { computeAggregatedSavingsNok } from '../../utils/tiltakSavings';
+import { computeAggregatedSavingsNok, DEFAULT_PRICE_PER_KWH } from '../../utils/tiltakSavings';
 import {
   calculateCombinedSavings,
   calculateComparisonSavings,
@@ -107,6 +108,7 @@ type SheetState =
   | { kind: 'picker'; tiltakId: string; mode: PickerMode }
   | { kind: 'omBoligen' }
   | { kind: 'howItWorks' }
+  | { kind: 'savingsInfo' }
   | null;
 
 /** Marginal besparelse for et sett nye tiltak, gitt tiltakene som er gjort fra før */
@@ -441,7 +443,7 @@ export const MobileEnergySolutions: React.FC<MobileEnergySolutionsProps> = ({
         totalKwh: calculatedSavings,
         solarKwhContribution: marginalSolarKwh,
         boligtype,
-        energyPricePerKwh: 1.1,
+        energyPricePerKwh: DEFAULT_PRICE_PER_KWH,
       });
     },
     [groupCalculatedSavingsNok, calculatedSavings, marginalSolarKwh, boligtype]
@@ -980,7 +982,7 @@ export const MobileEnergySolutions: React.FC<MobileEnergySolutionsProps> = ({
         solarKwhContribution:
           includesSolar && scaledSolarEnergy && scaledSolarEnergy > 0 ? scaledSolarEnergy : 0,
         boligtype,
-        energyPricePerKwh: 1.1,
+        energyPricePerKwh: DEFAULT_PRICE_PER_KWH,
       });
     },
     [scaledSolarEnergy, boligtype],
@@ -1419,12 +1421,19 @@ export const MobileEnergySolutions: React.FC<MobileEnergySolutionsProps> = ({
           setShowProsessenVidere(true);
         }}
         onShowHowItWorks={() => setSheet({ kind: 'howItWorks' })}
+        onShowSavingsInfo={() => setSheet({ kind: 'savingsInfo' })}
       />
 
       {renderInfoSheet()}
       {renderPickerSheet()}
 
       {sheet?.kind === 'howItWorks' && <MobileHowItWorksSheet onClose={closeSheet} />}
+      {sheet?.kind === 'savingsInfo' && (
+        <MobileSavingsInfoSheet
+          onClose={closeSheet}
+          onShowHowItWorks={() => setSheet({ kind: 'howItWorks' })}
+        />
+      )}
 
       {/* Om boligen */}
       {sheet?.kind === 'omBoligen' && (

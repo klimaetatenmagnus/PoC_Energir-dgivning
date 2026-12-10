@@ -44,3 +44,38 @@
   padding: 12px;
   background: var(--pkt-color-brand-beige-200, #f8f0dd);
 }
+
+.mobile-how-it-works__more {
+  height: 44px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mobile-how-it-works__sum {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mobile-how-it-works__sum li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--pkt-color-grays-gray-200, #e2e2e2);
+}
+
+.mobile-how-it-works__sum li:last-child {
+  border-bottom: 0;
+  font-weight: 700;
+}

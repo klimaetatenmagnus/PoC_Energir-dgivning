@@ -1,7 +1,14 @@
 import type { Boligtype } from './energySavingsData.ts';
 import { getSolarPriceAdjustmentFactor } from './solarEconomics.ts';
 
-const DEFAULT_PRICE_PER_KWH = 1.1;
+/**
+ * Fast strømpris som brukes i alle kroneberegninger (kr/kWh).
+ * Norgespris (0,50 kr inkl. mva) + nettleie og avgifter hos Elvia for en
+ * gjennomsnittsbolig (14 000 kWh/år, kapasitetsledd inkludert) på ca. 0,60 kr,
+ * tariff 1. halvår 2026. Endres prisen, må forklaringen i
+ * MobileSavingsInfoSheet og MobileHowItWorksSheet oppdateres.
+ */
+export const DEFAULT_PRICE_PER_KWH = 1.1;
 
 /**
  * Beregner kroner-besparelsen for et enkelt tiltak, gitt ferdig kalkulert

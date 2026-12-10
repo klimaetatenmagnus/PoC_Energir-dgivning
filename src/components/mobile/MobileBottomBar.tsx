@@ -33,6 +33,8 @@ interface MobileBottomBarProps {
   onToggleExpanded: () => void;
   onForward: () => void;
   onShowHowItWorks: () => void;
+  /** Åpner forklaringen av «Kan spare opptil» (strømpris og utregning) */
+  onShowSavingsInfo: () => void;
 }
 
 const RatingChip: React.FC<{ rating: string }> = ({ rating }) => (
@@ -64,6 +66,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
   onToggleExpanded,
   onForward,
   onShowHowItWorks,
+  onShowSavingsInfo,
 }) => {
   const hasSelection = chosen.length > 0;
   const hasTotal = roundEstimate(totalNok) > 0;
@@ -169,9 +172,26 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
         ) : (
           <div className="mobile-bottom-bar__empty">
             {roundEstimate(potentialNok) > 0 && (
-              <span className="mobile-bottom-bar__potential">
-                Kan spare opptil {formatSavingsNok(potentialNok)}
-              </span>
+              <button
+                type="button"
+                className="mobile-bottom-bar__potential"
+                aria-haspopup="dialog"
+                aria-label={`Kan spare opptil ${formatSavingsNok(potentialNok)}. Slik regner vi`}
+                onClick={onShowSavingsInfo}
+              >
+                <span>Kan spare opptil {formatSavingsNok(potentialNok)}</span>
+                <svg
+                  className="mobile-bottom-bar__info-icon"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 11 V17" />
+                  <circle cx="12" cy="7.5" r="0.6" />
+                </svg>
+              </button>
             )}
             <span>Velg tiltak for å se din besparelse</span>
           </div>

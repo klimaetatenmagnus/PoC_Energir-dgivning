@@ -437,9 +437,39 @@
 }
 
 .mobile-bottom-bar__potential {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin: -4px -8px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: 1.125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-bottom-bar__potential:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 0;
+}
+
+.mobile-bottom-bar__info-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.mobile-bottom-bar__info-icon circle:last-child {
+  fill: currentColor;
 }
 
 /* Utregningen som åpnes over bunnlinja */
